@@ -1,13 +1,12 @@
 import logging
 import requests
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import get_object_or_404
 
 logger = logging.getLogger(__name__)
 from rest_framework.decorators import api_view, permission_classes, authentication_classes
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated, AllowAny
-from django.contrib.auth import authenticate
 from django.conf import settings
 from django.utils import timezone
 from datetime import timedelta
@@ -16,7 +15,6 @@ from market.models import ProductPost, Order
 from django.db.models import Q
 from .serializers import UserSerializer, PostSerializer, CommentSerializer, ProblemSerializer, ReplySerializer, CropSerializer, ChatMessageSerializer, WeatherDataSerializer, ActivitySerializer, TimelineSerializer, ProgressSerializer, MarketPriceSerializer, ExpenseCalculationSerializer, NotificationSerializer, CropRecommendationSerializer
 
-from django.contrib.auth import authenticate 
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth import get_user_model
 from django.db.models import Q
